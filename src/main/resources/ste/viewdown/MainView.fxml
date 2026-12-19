@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import atlantafx.base.layout.InputGroup?>
+<?import ste.viewdown.MarkdownFileTreeView?>
+<?import ste.viewdown.MarkdownRenderer?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!--
+  Main view layout: a SplitPane whose left item is a VBox stacking a search
+  field/button (an AtlantaFX InputGroup, with a Material2 "search" icon on
+  the button instead of a text label) on top of the file tree, and whose
+  right item is the Markdown renderer, built via MarkdownRenderer's static
+  create() factory (it reads the application's HostServices from
+  MainApp.hostServices() since FXML can only instantiate objects via a
+  no-arg constructor or a static factory). The tree view is likewise
+  declared here via its no-arg constructor; MainView sets its base path in
+  Java once the runtime path is known. The "no-top-border" style class
+  removes the tree's top border so it reads as a continuation of the search
+  box above it, rather than a separately-bordered control.
+-->
+<fx:root type="javafx.scene.control.SplitPane" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <items>
+        <VBox fx:id="leftPane" spacing="0">
+            <padding>
+                <Insets top="4" right="4" bottom="4" left="4"/>
+            </padding>
+            <children>
+                <InputGroup>
+                    <children>
+                        <TextField fx:id="searchField" promptText="Search..." HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="searchButton">
+                            <graphic>
+                                <FontIcon iconLiteral="mdmz-search"/>
+                            </graphic>
+                        </Button>
+                    </children>
+                </InputGroup>
+                <MarkdownFileTreeView fx:id="treeView" styleClass="no-top-border" VBox.vgrow="ALWAYS"/>
+            </children>
+        </VBox>
+        <VBox fx:id="rightPane" spacing="0">
+            <children>
+                <HBox fx:id="trailHolder" visible="false" managed="false">
+                    <padding>
+                        <Insets top="2" right="4" bottom="2" left="4"/>
+                    </padding>
+                </HBox>
+                <MarkdownRenderer fx:id="renderer" fx:factory="create" VBox.vgrow="ALWAYS"/>
+            </children>
+        </VBox>
+    </items>
+</fx:root>

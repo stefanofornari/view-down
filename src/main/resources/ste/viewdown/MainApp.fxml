@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+
+<!--
+  Main window layout: a BorderPane with a full-width menu bar docked at the
+  top. The `Theme` submenu is populated at runtime from the AppTheme enum
+  (see MainApp#buildMenuBar), and the center content (the MainView, which
+  hosts the search field/button above the file tree) is set programmatically
+  once the base path is known.
+-->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem fx:id="folderItem" text="Folder..." onAction="#onChooseFolder"/>
+                        <MenuItem fx:id="archiveItem" text="Archive..." onAction="#onChooseArchive"/>
+                        <MenuItem fx:id="reindexItem" text="Reindex" onAction="#onReindex"/>
+                        <Menu fx:id="themeMenu" text="Theme"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem fx:id="quitItem" text="Quit" accelerator="Shortcut+Q" onAction="#onQuit"/>
+                    </items>
+                </Menu>
+                <Menu text="Help">
+                    <items>
+                        <MenuItem fx:id="aboutItem" text="About..." onAction="#onAbout"/>
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+</BorderPane>

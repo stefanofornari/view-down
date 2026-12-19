@@ -1,0 +1,13 @@
+/* Presentation of ExistingFileDialog (content in ExistingFileDialog.fxml). */
+.existing-file-dialog {
+    -fx-min-width: 420;
+}
+
+.existing-file-dialog .existing-file-content {
+    -fx-spacing: 10;
+    -fx-padding: 14 16 6 16;
+}
+
+.existing-file-dialog .button-bar {
+    -fx-padding: 6 16 14 16;
+}

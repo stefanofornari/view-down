@@ -1,0 +1,40 @@
+/*
+ * Highlights tree cells whose file matches the current search
+ * (see MarkdownFileTreeView#highlightMatches).
+ */
+.tree-cell.search-match {
+    -fx-background-color: #ffe066;
+    -fx-font-weight: bold;
+}
+
+/*
+ * Drops the top border of the tree view below the search box so the two
+ * controls read as one continuous element instead of showing a doubled-up
+ * border seam between them.
+ */
+.tree-view.no-top-border {
+    -fx-border-width: 0 1 1 1;
+}
+
+/*
+ * Navigation trail (MainView#setUpTrailBar): plain labels with no borders; every
+ * crumb but the last (the open document, not clickable) is highlighted on hover.
+ */
+.breadcrumbs .button.trail-crumb {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-padding: 2 6 2 6;
+}
+
+.breadcrumbs .button.trail-crumb:hover {
+    -fx-background-color: -color-bg-subtle;
+    -fx-background-radius: 4;
+}
+
+.breadcrumbs .button.trail-crumb.trail-crumb-last,
+.breadcrumbs .button.trail-crumb.trail-crumb-last:hover {
+    -fx-background-color: transparent;
+    -fx-cursor: default;
+    -fx-font-weight: bold;
+}

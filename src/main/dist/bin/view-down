@@ -1,0 +1,31 @@
+#!/usr/bin/env sh
+#
+# Start script for view-down.
+#
+# Usage:
+#   view-down.sh [base-directory]
+#
+# base-directory is the folder the file navigator starts from; if omitted
+# it defaults to the current working directory.
+
+set -e
+
+# Resolve the directory this script lives in, following symlinks.
+SCRIPT_PATH="$0"
+while [ -h "$SCRIPT_PATH" ]; do
+    LINK_TARGET="$(readlink "$SCRIPT_PATH")"
+    case "$LINK_TARGET" in
+        /*) SCRIPT_PATH="$LINK_TARGET" ;;
+        *)  SCRIPT_PATH="$(dirname "$SCRIPT_PATH")/$LINK_TARGET" ;;
+    esac
+done
+BIN_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
+APP_HOME="$(cd "$BIN_DIR/.." && pwd)"
+LIB_DIR="$APP_HOME/lib"
+
+if ! command -v java >/dev/null 2>&1; then
+    echo "Error: 'java' was not found on the PATH. Please install a Java 26+ runtime." >&2
+    exit 1
+fi
+
+exec java --enable-native-access=javafx.graphics,javafx.web -cp "$LIB_DIR/*" ste.viewdown.Launcher "$@"

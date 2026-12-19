@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+
+<!--
+  Content of ExistingFileDialog: an explanatory message above the editable
+  file name. Spacing and padding come from ExistingFileDialog.css.
+-->
+<fx:root type="javafx.scene.layout.VBox" styleClass="existing-file-content"
+         xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <children>
+        <Label fx:id="message" wrapText="true" styleClass="existing-file-message"
+               text="The file already exists. Override it, or edit the name to save a new file:"/>
+        <TextField fx:id="nameField" styleClass="existing-file-name"/>
+    </children>
+</fx:root>
