@@ -4,7 +4,7 @@
 
     <groupId>com.github.stefanofornari</groupId>
     <artifactId>view-down</artifactId>
-    <version>0.0.7-SNAPSHOT</version>
+    <version>0.0.7</version>
     <packaging>jar</packaging>
 
     <name>ViewDown</name>
@@ -14,7 +14,7 @@
         <connection>scm:git:https://github.com/stefanofornari/view-down.git</connection>
         <developerConnection>scm:git:git@github.com:stefanofornari/view-down.git</developerConnection>
         <url>https://github.com/stefanofornari/view-down</url>
-      <tag>view-down-0.0.2</tag>
+      <tag>view-down-0.0.7</tag>
     </scm>
 
     <distributionManagement>
