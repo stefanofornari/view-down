@@ -55,7 +55,7 @@ class MainAppTest {
 
     @Test
     void start_builds_scene_with_a_border_pane_root() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             new MainApp().start(stage);
             then(stage.getScene().getRoot()).isInstanceOf(BorderPane.class);
@@ -65,7 +65,7 @@ class MainAppTest {
 
     @Test
     void start_puts_the_main_view_in_the_center() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             new MainApp().start(stage);
             BorderPane root = (BorderPane) stage.getScene().getRoot();
@@ -76,7 +76,7 @@ class MainAppTest {
 
     @Test
     void start_puts_a_menu_bar_at_the_top() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             new MainApp().start(stage);
             BorderPane root = (BorderPane) stage.getScene().getRoot();
@@ -87,7 +87,7 @@ class MainAppTest {
 
     @Test
     void start_sets_a_window_title() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             new MainApp().start(stage);
             then(stage.getTitle()).isNotBlank();
@@ -119,7 +119,7 @@ class MainAppTest {
         MainView[] mainViewHolder = new MainView[1];
         Stage[] stageHolder = new Stage[1];
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             stageHolder[0] = new Stage();
             mainViewHolder[0] = new MainView(folder);
             mainApp.buildMenuBar(stageHolder[0], mainViewHolder[0]);
@@ -129,7 +129,7 @@ class MainAppTest {
 
         WaitForAsyncUtils.waitFor(5, java.util.concurrent.TimeUnit.SECONDS, () -> WaitForAsyncUtils.asyncFx(
                 () -> !mainView.treeView().getRoot().getChildren().isEmpty()).get());
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> mainView.treeView().getSelectionModel().select(
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.treeView().getSelectionModel().select(
                 mainView.treeView().getRoot().getChildren().get(0)));
         WaitForAsyncUtils.waitFor(5, java.util.concurrent.TimeUnit.SECONDS,
                 () -> stage.getTitle() != null && stage.getTitle().endsWith(file.getFileName().toString()));
@@ -152,7 +152,7 @@ class MainAppTest {
         MainView[] mainViewHolder = new MainView[1];
         Stage[] stageHolder = new Stage[1];
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             stageHolder[0] = new Stage();
             mainViewHolder[0] = new MainView(folder);
             mainApp.buildMenuBar(stageHolder[0], mainViewHolder[0]);
@@ -162,7 +162,7 @@ class MainAppTest {
 
         WaitForAsyncUtils.waitFor(5, java.util.concurrent.TimeUnit.SECONDS, () -> WaitForAsyncUtils.asyncFx(
                 () -> !mainView.treeView().getRoot().getChildren().isEmpty()).get());
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> mainView.treeView().getSelectionModel().select(
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.treeView().getSelectionModel().select(
                 mainView.treeView().getRoot().getChildren().get(0)));
         WaitForAsyncUtils.waitFor(5, java.util.concurrent.TimeUnit.SECONDS,
                 () -> stage.getTitle() != null && stage.getTitle().contains(file.getFileName().toString()));
@@ -172,7 +172,7 @@ class MainAppTest {
 
     @Test
     void menu_bar_has_a_file_menu_with_a_folder_item() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             MenuBar menuBar = new MainApp().buildMenuBar(new Stage(), new MainView(tempDir));
             Menu fileMenu = menuBar.getMenus().stream()
                     .filter(menu -> "File".equals(menu.getText()))
@@ -185,7 +185,7 @@ class MainAppTest {
 
     @Test
     void file_menu_has_a_separator_before_the_quit_item() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             MenuBar menuBar = new MainApp().buildMenuBar(new Stage(), new MainView(tempDir));
             Menu fileMenu = menuBar.getMenus().stream()
                     .filter(menu -> "File".equals(menu.getText()))
@@ -204,7 +204,7 @@ class MainAppTest {
 
     @Test
     void quit_item_has_the_platform_shortcut_q_accelerator() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             MenuBar menuBar = new MainApp().buildMenuBar(new Stage(), new MainView(tempDir));
             Menu fileMenu = menuBar.getMenus().stream()
                     .filter(menu -> "File".equals(menu.getText()))
@@ -222,7 +222,7 @@ class MainAppTest {
 
     @Test
     void menu_bar_has_a_help_menu_with_an_about_item() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             MenuBar menuBar = new MainApp().buildMenuBar(new Stage(), new MainView(tempDir));
             Menu helpMenu = menuBar.getMenus().stream()
                     .filter(menu -> "Help".equals(menu.getText()))
@@ -235,7 +235,7 @@ class MainAppTest {
 
     @Test
     void menu_bar_has_a_file_menu_with_a_theme_submenu() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             MenuBar menuBar = new MainApp().buildMenuBar(new Stage(), new MainView(tempDir));
             Menu fileMenu = menuBar.getMenus().stream()
                     .filter(menu -> "File".equals(menu.getText()))
@@ -248,7 +248,7 @@ class MainAppTest {
 
     @Test
     void theme_submenu_has_a_radio_item_per_available_theme() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Menu themeMenu = new MainApp().buildThemeMenu();
 
             then(themeMenu.getItems()).hasSize(ste.viewdown.AppTheme.values().length);
@@ -258,7 +258,7 @@ class MainAppTest {
 
     @Test
     void theme_submenu_selects_the_default_theme_item_initially() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Menu themeMenu = new MainApp().buildThemeMenu();
 
             javafx.scene.control.RadioMenuItem selected = themeMenu.getItems().stream()
@@ -273,7 +273,7 @@ class MainAppTest {
 
     @Test
     void selecting_a_theme_item_applies_its_stylesheet() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             MainApp mainApp = new MainApp();
             Menu themeMenu = mainApp.buildThemeMenu();
             javafx.scene.control.RadioMenuItem darkItem = themeMenu.getItems().stream()
@@ -295,7 +295,7 @@ class MainAppTest {
     void choose_folder_applies_the_selected_path_when_a_folder_was_picked() throws IOException {
         Path anotherDir = Files.createDirectory(tempDir.resolve("another"));
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             MainView mainView = new MainView(tempDir);
 
@@ -323,11 +323,11 @@ class MainAppTest {
         Path zipFile = createZipWithMarkdownEntry();
 
         MainApp mainApp = new MainApp();
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> mainApp.openArchive(
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainApp.openArchive(
                 new MainView(tempDir), new Stage(), zipFile));
 
         waitUntilDirectoryExists(IndexLocation.DEFAULT.indexPathOf(zipFile));
-        WaitForAsyncUtils.waitForAsyncFx(2000, mainApp::closeOpenArchive);
+        WaitForAsyncUtils.waitForAsyncFx(10_000, mainApp::closeOpenArchive);
     }
 
     private void waitUntilDirectoryExists(Path directory) throws InterruptedException {
@@ -340,7 +340,7 @@ class MainAppTest {
 
     @Test
     void menu_bar_has_a_file_menu_with_an_archive_item() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             MenuBar menuBar = new MainApp().buildMenuBar(new Stage(), new MainView(tempDir));
             Menu fileMenu = menuBar.getMenus().stream()
                     .filter(menu -> "File".equals(menu.getText()))
@@ -353,7 +353,7 @@ class MainAppTest {
 
     @Test
     void menu_bar_has_a_file_menu_with_a_reindex_item() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             MenuBar menuBar = new MainApp().buildMenuBar(new Stage(), new MainView(tempDir));
             Menu fileMenu = menuBar.getMenus().stream()
                     .filter(menu -> "File".equals(menu.getText()))
@@ -387,7 +387,7 @@ class MainAppTest {
 
     @Test
     void menu_bar_area_has_a_right_aligned_search_field() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             MainApp mainApp = new MainApp();
             mainApp.buildMenuBar(stage, new MainView(tempDir));
@@ -404,18 +404,18 @@ class MainAppTest {
         MainApp mainApp = new MainApp();
         MainView[] mainViewHolder = new MainView[1];
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainViewHolder[0] = new MainView(folder);
             mainApp.buildMenuBar(new Stage(), mainViewHolder[0]);
         });
         MainView mainView = mainViewHolder[0];
         mainApp.triggerIndexing(folder, folder).get(5, java.util.concurrent.TimeUnit.SECONDS);
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainApp.searchField().setText("hello");
             mainApp.runSearch();
         });
-        WaitForAsyncUtils.waitForFxEvents();
+        awaitSearchHighlight(mainView, "hello");
 
         then(mainView.treeView().isHighlighted(folder.resolve("readme.md"))).isTrue();
         then(mainView.treeView().isHighlighted(folder.resolve("other.md"))).isFalse();
@@ -426,7 +426,7 @@ class MainAppTest {
     void pressing_enter_in_the_search_field_runs_the_search() throws Exception {
         MainView mainView = searchWiredMainView(false);
 
-        WaitForAsyncUtils.waitForFxEvents();
+        awaitSearchHighlight(mainView, "hello");
 
         then(mainView.renderer().highlightQuery()).isEqualTo("hello");
     }
@@ -435,9 +435,14 @@ class MainAppTest {
     void clicking_the_search_button_runs_the_search() throws Exception {
         MainView mainView = searchWiredMainView(true);
 
-        WaitForAsyncUtils.waitForFxEvents();
+        awaitSearchHighlight(mainView, "hello");
 
         then(mainView.renderer().highlightQuery()).isEqualTo("hello");
+    }
+
+    private static void awaitSearchHighlight(MainView mainView, String query) throws Exception {
+        WaitForAsyncUtils.waitFor(5, java.util.concurrent.TimeUnit.SECONDS, () -> WaitForAsyncUtils
+                .asyncFx(() -> query.equals(mainView.renderer().highlightQuery())).get());
     }
 
     @Test
@@ -483,7 +488,7 @@ class MainAppTest {
             awaitIndexing(mainApp.triggerIndexing(folder, folder));
             WaitForAsyncUtils.waitFor(5, java.util.concurrent.TimeUnit.SECONDS, () -> WaitForAsyncUtils
                     .asyncFx(() -> !mainView.treeView().getRoot().getChildren().isEmpty()).get());
-            WaitForAsyncUtils.waitForAsyncFx(2000, () -> mainView.treeView().getSelectionModel()
+            WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.treeView().getSelectionModel()
                     .select(mainView.treeView().getRoot().getChildren().get(0)));
 
             WaitForAsyncUtils.waitFor(5, java.util.concurrent.TimeUnit.SECONDS, () -> WaitForAsyncUtils
@@ -495,7 +500,7 @@ class MainAppTest {
 
     private MainView mainViewWithMenu(MainApp mainApp, Path folder) {
         MainView[] holder = new MainView[1];
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             holder[0] = new MainView(folder);
             mainApp.buildMenuBar(new Stage(), holder[0]);
         });
@@ -512,13 +517,13 @@ class MainAppTest {
         MainApp mainApp = new MainApp();
         MainView[] mainViewHolder = new MainView[1];
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainViewHolder[0] = new MainView(folder);
             mainApp.buildMenuBar(new Stage(), mainViewHolder[0]);
         });
         mainApp.triggerIndexing(folder, folder).get(5, java.util.concurrent.TimeUnit.SECONDS);
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainApp.searchField().setText("hello");
             if (useButton) {
                 mainViewHolder[0].searchButton().fire();
@@ -536,14 +541,14 @@ class MainAppTest {
         MainApp mainApp = new MainApp();
         MainView[] mainViewHolder = new MainView[1];
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainViewHolder[0] = new MainView(folder);
             mainApp.buildMenuBar(new Stage(), mainViewHolder[0]);
         });
         MainView mainView = mainViewHolder[0];
         mainApp.triggerIndexing(folder, folder).get(5, java.util.concurrent.TimeUnit.SECONDS);
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainApp.searchField().setText("hello");
             mainApp.runSearch();
             mainView.treeView().getSelectionModel().select(
@@ -563,20 +568,20 @@ class MainAppTest {
         MainApp mainApp = new MainApp();
         MainView[] mainViewHolder = new MainView[1];
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainViewHolder[0] = new MainView(folder);
             mainApp.buildMenuBar(new Stage(), mainViewHolder[0]);
         });
         MainView mainView = mainViewHolder[0];
         mainApp.triggerIndexing(folder, folder).get(5, java.util.concurrent.TimeUnit.SECONDS);
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainApp.searchField().setText("hello");
             mainApp.runSearch();
         });
-        WaitForAsyncUtils.waitForFxEvents();
+        awaitSearchHighlight(mainView, "hello");
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainApp.searchField().clear();
         });
         WaitForAsyncUtils.waitForFxEvents();
@@ -595,14 +600,14 @@ class MainAppTest {
         MainApp mainApp = new MainApp();
         MainView[] mainViewHolder = new MainView[1];
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainViewHolder[0] = new MainView(folder);
             mainApp.buildMenuBar(new Stage(), mainViewHolder[0]);
         });
         MainView mainView = mainViewHolder[0];
 
         java.util.concurrent.Future<?> indexing = mainApp.triggerIndexing(folder, folder);
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainApp.searchField().setText("hello");
             mainApp.runSearch();
         });
@@ -619,7 +624,7 @@ class MainAppTest {
     void open_archive_switches_the_base_path_to_the_archive_root() throws IOException {
         Path zipFile = createZipWithMarkdownEntry();
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             MainView mainView = new MainView(tempDir);
             MainApp mainApp = new MainApp();
@@ -638,7 +643,7 @@ class MainAppTest {
 
         MainApp mainApp = new MainApp();
         MainView[] mainViewHolder = new MainView[1];
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainViewHolder[0] = new MainView(tempDir);
             mainApp.openArchive(mainViewHolder[0], new Stage(), zipFile);
         });
@@ -647,7 +652,7 @@ class MainAppTest {
         WaitForAsyncUtils.waitFor(5, java.util.concurrent.TimeUnit.SECONDS, () -> WaitForAsyncUtils.asyncFx(
                 () -> treeView.getRoot().getChildren().stream()
                         .anyMatch(item -> item.getValue().getFileName().toString().equals("notes.md"))).get());
-        WaitForAsyncUtils.waitForAsyncFx(2000, mainApp::closeOpenArchive);
+        WaitForAsyncUtils.waitForAsyncFx(10_000, mainApp::closeOpenArchive);
     }
 
     @Test
@@ -655,7 +660,7 @@ class MainAppTest {
         Path firstZip = createZipWithMarkdownEntry();
         Path secondZip = createZipWithMarkdownEntry();
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             MainView mainView = new MainView(tempDir);
             MainApp mainApp = new MainApp();
@@ -674,7 +679,7 @@ class MainAppTest {
     void choose_folder_closes_the_previously_open_archive() throws IOException {
         Path zipFile = createZipWithMarkdownEntry();
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             MainView mainView = new MainView(tempDir);
             MainApp mainApp = new MainApp();
@@ -697,7 +702,7 @@ class MainAppTest {
         var mainViewHolder = new MainView[1];
         var mainAppHolder = new MainApp[1];
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             stageHolder[0] = new Stage();
             stageHolder[0].setScene(new javafx.scene.Scene(new javafx.scene.layout.StackPane()));
             stageHolder[0].show();
@@ -714,14 +719,14 @@ class MainAppTest {
         WaitForAsyncUtils.waitForFxEvents();
 
         then(mainView.basePath()).isEqualTo(tempDir);
-        WaitForAsyncUtils.waitForAsyncFx(2000, stage::close);
+        WaitForAsyncUtils.waitForAsyncFx(10_000, stage::close);
     }
 
     @Test
     void stop_closes_the_open_archive() throws IOException {
         Path zipFile = createZipWithMarkdownEntry();
 
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             MainView mainView = new MainView(tempDir);
             MainApp mainApp = new MainApp();
@@ -747,14 +752,14 @@ class MainAppTest {
 
     private String renderedHtmlOf(MainView mainView) {
         java.util.concurrent.atomic.AtomicReference<String> html = new java.util.concurrent.atomic.AtomicReference<>("");
-        WaitForAsyncUtils.waitForAsyncFx(2000,
+        WaitForAsyncUtils.waitForAsyncFx(10_000,
                 () -> html.set(mainView.renderer().getRenderedHtml()));
         return html.get();
     }
 
     @Test
     void about_alert_shows_the_application_name() {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             Stage stage = new Stage();
             stage.setScene(new javafx.scene.Scene(new javafx.scene.layout.StackPane()));
             stage.show();

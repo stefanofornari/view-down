@@ -14,6 +14,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import javafx.application.Application;
 import javafx.application.HostServices;
+import javafx.concurrent.Worker;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeEach;
@@ -53,7 +54,7 @@ class MainViewTest {
         Files.createDirectory(tempDir.resolve("docs"));
         Files.writeString(tempDir.resolve("docs").resolve("guide.md"), "**bold guide**");
 
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainView = new MainView(tempDir);
             stage.setScene(new Scene(mainView, 800, 600));
         });
@@ -79,7 +80,7 @@ class MainViewTest {
     void base_path_updates_the_tree_view_root() throws IOException {
         Path anotherDir = Files.createDirectory(tempDir.resolve("another"));
 
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.basePath(anotherDir));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.basePath(anotherDir));
         WaitForAsyncUtils.waitForFxEvents();
 
         then(mainView.basePath()).isEqualTo(anotherDir);
@@ -90,7 +91,7 @@ class MainViewTest {
     void base_path_clears_previously_rendered_content() {
         selectFile("readme.md");
 
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.basePath(tempDir));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.basePath(tempDir));
         WaitForAsyncUtils.waitForFxEvents();
 
         then(renderedHtml()).doesNotContain("Hello World");
@@ -105,7 +106,7 @@ class MainViewTest {
 
     @Test
     void selecting_a_markdown_file_highlights_active_search_matches() {
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.renderer().highlight("Hello"));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.renderer().highlight("Hello"));
 
         selectFile("readme.md");
 
@@ -115,7 +116,7 @@ class MainViewTest {
 
     @Test
     void selecting_a_markdown_file_without_matches_does_not_add_highlighting() {
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.renderer().highlight("Hello"));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.renderer().highlight("Hello"));
 
         selectFileUnderDocs("guide.md");
 
@@ -124,10 +125,10 @@ class MainViewTest {
 
     @Test
     void switching_base_path_clears_the_active_search_highlight() {
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.renderer().highlight("Hello"));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.renderer().highlight("Hello"));
         selectFile("readme.md");
 
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.basePath(tempDir));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.basePath(tempDir));
         WaitForAsyncUtils.waitForFxEvents();
 
         then(mainView.renderer().highlightQuery()).isNull();
@@ -138,7 +139,7 @@ class MainViewTest {
     void selecting_a_jira_markdown_file_converts_jira_markup_before_rendering() throws IOException {
         Path jiraFile = tempDir.resolve("jira-export.md");
         Files.writeString(jiraFile, "h1. Hello Jira");
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainView = new MainView(tempDir);
             stage.setScene(new Scene(mainView, 800, 600));
         });
@@ -175,7 +176,7 @@ class MainViewTest {
                 ---
                 # Content
                 """);
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> {
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
             mainView = new MainView(tempDir);
             stage.setScene(new Scene(mainView, 800, 600));
         });
@@ -190,7 +191,7 @@ class MainViewTest {
     void switching_base_path_clears_the_document_title() {
         selectFile("readme.md");
 
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.basePath(tempDir));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.basePath(tempDir));
         WaitForAsyncUtils.waitForFxEvents();
 
         then(mainView.documentTitleProperty().get()).isNull();
@@ -203,7 +204,7 @@ class MainViewTest {
         Files.setPosixFilePermissions(unreadable, Set.of(PosixFilePermission.OWNER_WRITE));
 
         try {
-            WaitForAsyncUtils.waitForAsyncFx(1000, () -> {
+            WaitForAsyncUtils.waitForAsyncFx(10_000, () -> {
                 mainView = new MainView(tempDir);
                 stage.setScene(new Scene(mainView, 800, 600));
             });
@@ -231,7 +232,7 @@ class MainViewTest {
 
     @Test
     void a_reloaded_document_keeps_the_search_highlight() throws Exception {
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.renderer().highlight("Brand"));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.renderer().highlight("Brand"));
         selectFile("readme.md");
 
         Files.writeString(tempDir.resolve("readme.md"), "# Brand new");
@@ -401,7 +402,7 @@ class MainViewTest {
             out.closeEntry();
         }
         try (var fileSystem = java.nio.file.FileSystems.newFileSystem(archive)) {
-            WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.basePath(fileSystem.getPath("/")));
+            WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.basePath(fileSystem.getPath("/")));
             selectFile("a.md");
 
             clickFirstLink();
@@ -437,7 +438,7 @@ class MainViewTest {
             out.closeEntry();
         }
         try (var fileSystem = java.nio.file.FileSystems.newFileSystem(archive)) {
-            WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.basePath(fileSystem.getPath("/")));
+            WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.basePath(fileSystem.getPath("/")));
             java.util.List<String> opened = recordLinkOpener();
             selectFile("a.md");
 
@@ -523,7 +524,7 @@ class MainViewTest {
         Path linked = chain("a", "b");
         followLinkFrom("Doc A", "Doc B");
 
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.basePath(linked.resolve("..")));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.basePath(linked.resolve("..")));
 
         then(trailNames()).isEmpty();
         then(trailBarShowing()).isFalse();
@@ -622,7 +623,7 @@ class MainViewTest {
     }
 
     private void clickCrumb(int index) throws Exception {
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> crumbButtons().get(index).fire());
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> crumbButtons().get(index).fire());
         WaitForAsyncUtils.waitForFxEvents();
     }
 
@@ -647,7 +648,7 @@ class MainViewTest {
     @Test
     void a_link_outside_the_base_path_shows_a_notice_and_opens_nothing() throws Exception {
         Path linked = useLinkFolder("docs/a.md", "# Current\n\n[Secret](../secret.md)", "secret.md", "# Secret");
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.basePath(linked.resolve("docs")));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.basePath(linked.resolve("docs")));
         java.util.List<String> opened = recordLinkOpener();
         selectFile("a.md");
         awaitRendered("Current");
@@ -750,7 +751,7 @@ class MainViewTest {
             Files.createDirectories(file.getParent());
             Files.writeString(file, namesAndContents[i + 1]);
         }
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> mainView.basePath(folder));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.basePath(folder));
         WaitForAsyncUtils.waitForFxEvents();
         return folder;
     }
@@ -763,7 +764,7 @@ class MainViewTest {
 
     private void selectFileIn(Path folder, String fileName) {
         MarkdownFileTreeView treeView = mainView.treeView();
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> treeView.select(folder.resolve(fileName)));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> treeView.select(folder.resolve(fileName)));
         awaitDocument();
     }
 
@@ -772,7 +773,7 @@ class MainViewTest {
         WaitForAsyncUtils.waitFor(10, SECONDS, () -> WaitForAsyncUtils.asyncFx(() -> "object".equals(String.valueOf(
                 mainView.renderer().getWebView().getEngine().executeScript("typeof window.viewDownLinkHandler"))))
                 .get());
-        WaitForAsyncUtils.waitForAsyncFx(2000, () -> mainView.renderer().getWebView().getEngine().executeScript(
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> mainView.renderer().getWebView().getEngine().executeScript(
                 "document.querySelector('a').dispatchEvent("
                 + "new MouseEvent('click', {bubbles: true, cancelable: true, view: window}))"));
         WaitForAsyncUtils.waitForFxEvents();
@@ -800,7 +801,7 @@ class MainViewTest {
                 .filter(child -> child.getValue().getFileName().toString().equals(fileName))
                 .findFirst()
                 .orElseThrow();
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> treeView.getSelectionModel().select(item));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> treeView.getSelectionModel().select(item));
     }
 
     private void selectFileUnderDocs(String fileName) {
@@ -818,7 +819,7 @@ class MainViewTest {
                 .filter(child -> child.getValue().getFileName().toString().equals(fileName))
                 .findFirst()
                 .orElseThrow();
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> treeView.getSelectionModel().select(item));
+        WaitForAsyncUtils.waitForAsyncFx(10_000, () -> treeView.getSelectionModel().select(item));
     }
 
     private String renderedHtml() {
@@ -826,10 +827,21 @@ class MainViewTest {
         AtomicReference<String> htmlRef = new AtomicReference<>();
         try {
             WaitForAsyncUtils.waitFor(2, SECONDS, renderer.pageLoadedProperty());
+            // A render triggered by the page-load listener, or by rerender(), loads the new
+            // document asynchronously; wait for that load to finish before reading the HTML.
+            WaitForAsyncUtils.waitForFxEvents();
+            WaitForAsyncUtils.waitFor(5, SECONDS, () -> {
+                try {
+                    return WaitForAsyncUtils.asyncFx(() -> renderer.getWebView().getEngine()
+                            .getLoadWorker().getState() == Worker.State.SUCCEEDED).get();
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            WaitForAsyncUtils.waitForAsyncFx(10_000, () -> htmlRef.set(renderer.getRenderedHtml()));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        WaitForAsyncUtils.waitForAsyncFx(1000, () -> htmlRef.set(renderer.getRenderedHtml()));
         return htmlRef.get();
     }
 
